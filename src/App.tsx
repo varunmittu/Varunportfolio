@@ -1,10 +1,10 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Twitter, Mail, Phone } from 'lucide-react';
 import ThreeScene from './components/ThreeScene';
 import AnimatedSection from './components/AnimatedSection';
 import Navbar from './components/Navbar';
 import { projects, skills, socialLinks, education, certifications } from './data';
+import profilePhoto from './WhatsApp Image 2024-05-19 at 21.01_edited.jpg';
 
 function App() {
   return (
@@ -30,12 +30,9 @@ function App() {
           >
             <div className="mb-8">
               <img
-                
-                <a href="https://ibb.co/RG0NFspD">
-                  <img src="https://i.ibb.co/8n5bCfD7/Whats-App-Image-2024-05-19-at-21-01-edited.jpg" 
-                alt="Whats-App-Image-2024-05-19-at-21-01-edited" border="0" /></a>
-                
-                className="w-32 h-32 rounded-full mx-auto border-5 border-indigo-400"
+                src={profilePhoto}
+                alt="Sai Varun Pendkar"
+                className="w-32 h-32 rounded-full object-cover mx-auto border-4 border-indigo-400"
               />
             </div>
             <h1 className="text-5xl font-bold mb-4">Sai Varun Pendkar</h1>
