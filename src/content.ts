@@ -210,7 +210,7 @@ export const method = [
 ];
 
 export const education = [
-  { place: 'NMIMS', study: 'Narsee Monjee Institute of Management Studies' },
+  { place: 'NMIMS', study: 'MBA, Marketing and Management' },
   { place: 'PRIST University', study: 'Bachelor of Technology, Electronics and Communication' },
   { place: 'Sri Chaitanya Junior College', study: 'Intermediate' },
 ];
