@@ -1,260 +1,283 @@
-import { motion } from 'framer-motion';
-import { Github, Linkedin, Twitter, Mail, Phone } from 'lucide-react';
-import ThreeScene from './components/ThreeScene';
-import AnimatedSection from './components/AnimatedSection';
-import Navbar from './components/Navbar';
-import { projects, skills, socialLinks, education, certifications } from './data';
-import profilePhoto from './WhatsApp Image 2024-05-19 at 21.01_edited.jpg';
+import { useEffect, useRef } from 'react';
+import BrandIcon from './components/BrandIcon';
+import Brief from './components/Brief';
+import Detector from './components/Detector';
+import RouteBoard from './components/RouteBoard';
+import SystemMap from './components/SystemMap';
+import ThemeToggle from './components/ThemeToggle';
+import { certificates, education, fluno, method, otherWork, person, rounds, services } from './content';
+import nmims from './nmims.webp';
+import photo from './varun.webp';
+
+const windingLine = 'M50 70 H290 A65 65 0 0 1 290 200 H110 A65 65 0 0 0 110 330 H350';
+const windingStops = [0.03, 0.21, 0.4, 0.59, 0.78, 0.97];
 
 function App() {
-  return (
-    <div className="min-h-screen bg-gray-900 text-white cursor-none">
-      <Navbar />
-      
-      {/* Custom Cursor */}
-      <div className="fixed w-6 h-6 bg-indigo-400 rounded-full pointer-events-none mix-blend-difference z-50" 
-           style={{transform: 'translate(-50%, -50%)'}} 
-           id="custom-cursor" />
+  const main = useRef<HTMLElement>(null);
 
-      {/* Hero Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-        <div className="absolute inset-0">
-          <ThreeScene />
-        </div>
-        <div className="container mx-auto px-4 z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
-            <div className="mb-8">
-              <img
-                src={profilePhoto}
-                alt="Sai Varun Pendkar"
-                className="w-32 h-32 rounded-full object-cover mx-auto border-4 border-indigo-400"
-              />
+  // The trunk line in the margin fills as the page is read.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const node = main.current;
+      if (!node) return;
+      const { top, height } = node.getBoundingClientRect();
+      const read = (window.innerHeight * 0.55 - top) / height;
+      node.style.setProperty('--read', String(Math.min(1, Math.max(0, read))));
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+    };
+  }, []);
+
+  return (
+    <>
+      <a className="skip" href="#work">
+        Skip to work
+      </a>
+      <header className="top">
+        <a className="top-name" href="#home">
+          Varun Pendkar
+        </a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <ThemeToggle />
+          <a className="top-cta" href="#contact">
+            Start a project
+          </a>
+        </nav>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-text">
+          <h1>
+            <span>Hand me the job </span>
+            <span>nobody should </span>
+            <span>do by hand</span>
+          </h1>
+          <div className="hero-side">
+            <p>
+              I’m Sai Varun Pendkar, a freelance developer. I design, build and run automations end to end: the workflow, the
+              back end, the front end, the servers and the apps.
+            </p>
+            <div className="hero-actions">
+              <a className="button is-ink" href="#contact">
+                Start a project
+              </a>
+              <a className="button is-line" href={person.linkedin} target="_blank" rel="noreferrer">
+                <BrandIcon name="linkedin" />
+                LinkedIn profile
+              </a>
             </div>
-            <h1 className="text-5xl font-bold mb-4">Sai Varun Pendkar</h1>
-            <p className="text-xl text-gray-300">SOFTWARE Developer</p>
-            <div className="flex justify-center gap-6 mt-8">
-              <motion.a
-                href={socialLinks.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                whileHover={{ scale: 1.2 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <Github size={24} />
-              </motion.a>
-              <motion.a
-                href={socialLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                whileHover={{ scale: 1.2 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <Linkedin size={24} />
-              </motion.a>
-              <motion.a
-                href={socialLinks.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                whileHover={{ scale: 1.2 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <Twitter size={24} />
-              </motion.a>
-              <motion.a
-                href={`mailto:${socialLinks.email}`}
-                className="text-gray-300 hover:text-white transition-colors"
-                whileHover={{ scale: 1.2 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <Mail size={24} />
-              </motion.a>
-              <motion.a
-                href={`tel:${socialLinks.phone}`}
-                className="text-gray-300 hover:text-white transition-colors"
-                whileHover={{ scale: 1.2 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <Phone size={24} />
-              </motion.a>
-            </div>
-          </motion.div>
+          </div>
         </div>
+        <RouteBoard />
       </section>
 
-      {/* About Section */}
-      <AnimatedSection id="about" className="py-20 bg-gray-800/50 backdrop-blur-sm">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">About Me</h2>
-          <div className="grid md:grid-cols-2 gap-12">
-            <div className="space-y-6">
-              <p className="text-gray-300 leading-relaxed">
-                Dynamic and results-driven Software Developer with expertise in MERN stack, Python, and Java.
-                Skilled in designing, developing, and deploying scalable web and mobile applications.
-                Proficient in cloud services, DevOps processes, and container orchestration tools like Docker and Kubernetes.
-              </p>
+      <main ref={main}>
+        <section className="work" id="work">
+          <h2>Work</h2>
+
+          <article className="project">
+            <div className="project-head">
+              <h3>Rounds</h3>
               <div>
-                <h3 className="text-xl font-semibold mb-4">Education</h3>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="font-medium">{education.degree.title}</h4>
-                    <p className="text-gray-400">{education.degree.institution} - {education.degree.score}</p>
-                  </div>
-                  <div>
-                    <h4 className="font-medium">{education.intermediate.title}</h4>
-                    <p className="text-gray-400">{education.intermediate.institution} - {education.intermediate.score}</p>
-                  </div>
+                <p>
+                  An app that brings doctors and hospitals together when a shift needs cover. I built it for iOS and
+                  Android, along with the automations that keep it running.
+                </p>
+                <div className="project-links">
+                  <a className="button is-ink" href="https://apps.apple.com/in/app/myrounds/id6814074161" target="_blank" rel="noreferrer">
+                    App Store
+                  </a>
+                  <a className="button is-ink" href="https://play.google.com/store/apps/details?id=in.myrounds.app" target="_blank" rel="noreferrer">
+                    Google Play
+                  </a>
+                  <a className="button is-line" href="https://myrounds.in" target="_blank" rel="noreferrer">
+                    myrounds.in
+                  </a>
                 </div>
               </div>
             </div>
-            <div>
-              <h3 className="text-xl font-semibold mb-4">Certifications</h3>
-              <ul className="space-y-2">
-                {certifications.map((cert, index) => (
-                  <motion.li
-                    key={index}
-                    className="flex items-center space-x-2 text-gray-300"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <span className="w-2 h-2 bg-indigo-400 rounded-full" />
-                    <span>{cert}</span>
-                  </motion.li>
-                ))}
-              </ul>
+            <ol className="overview">
+              {rounds.map((stage) => (
+                <li key={stage}>{stage}</li>
+              ))}
+            </ol>
+            <p className="overview-note">
+              That is the view from the outside. How it works inside stays private, and I treat client projects the same way.
+            </p>
+          </article>
+
+          <article className="project">
+            <div className="project-head">
+              <h3>Fluno</h3>
+              <div>
+                <p>
+                  A personal care brand sold online. The automations cover both halves of the business: bringing customers in, and
+                  getting orders paid, packed and delivered.
+                </p>
+                <div className="project-links">
+                  <a className="button is-line" href="https://www.myfluno.com" target="_blank" rel="noreferrer">
+                    myfluno.com
+                  </a>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </AnimatedSection>
+            <SystemMap steps={fluno} path={windingLine} stops={windingStops} tone="red" />
+          </article>
 
-      {/* Skills Section */}
-      <AnimatedSection id="skills" className="py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Skills</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {Object.entries(skills).map(([category, items], index) => (
-              <motion.div
-                key={category}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-300"
-              >
-                <h3 className="text-xl font-semibold mb-4">{category}</h3>
-                <ul className="space-y-2">
-                  {items.map((skill, skillIndex) => (
-                    <motion.li
-                      key={skillIndex}
-                      className="text-gray-300 flex items-center space-x-2"
-                      whileHover={{ x: 10 }}
-                    >
-                      <span className="w-1.5 h-1.5 bg-indigo-400 rounded-full" />
-                      <span>{skill}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </AnimatedSection>
+          <article className="project">
+            <div className="project-head">
+              <h3 className="is-long">X account check</h3>
+              <div>
+                <p>
+                  AI that reads an account on X, formerly Twitter, and works out whether it is fake or run anonymously. It gives
+                  its reasons, and it says when it is not sure. Change the signals to see how the answer moves.
+                </p>
+              </div>
+            </div>
+            <Detector />
+          </article>
 
-      {/* Projects Section */}
-      <AnimatedSection id="projects" className="py-20 bg-gray-800/50 backdrop-blur-sm">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Projects</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className="bg-gray-900/80 rounded-lg overflow-hidden group"
-              >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-60" />
+          <article className="project">
+            <div className="project-head">
+              <h3 className="is-long">Law At Ease</h3>
+              <div>
+                <p>
+                  A legal services company where I worked across the business. I supported customers and the team, built front end
+                  and back end features, set up automations, and helped with marketing and sales.
+                </p>
+                <div className="project-links">
+                  <a className="button is-line" href="https://lawatease.com" target="_blank" rel="noreferrer">
+                    lawatease.com
+                  </a>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                  <p className="text-gray-300 mb-4">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 bg-indigo-400/10 text-indigo-400 rounded-full text-sm"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <motion.a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block text-indigo-400 hover:text-indigo-300"
-                    whileHover={{ x: 5 }}
-                  >
-                    View Project →
-                  </motion.a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </AnimatedSection>
+              </div>
+            </div>
+            <ul className="handled">
+              <li>Technical support</li>
+              <li>Digital marketing</li>
+              <li>Front end</li>
+              <li>Back end</li>
+              <li>Zoho automation</li>
+              <li>Sales</li>
+            </ul>
+          </article>
 
-      {/* Contact Section */}
-      <AnimatedSection id="contact" className="py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-8">Get In Touch</h2>
-          <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
+          <h3 className="also">Also built</h3>
+          <ul className="other">
+            {otherWork.map((item) => (
+              <li key={item.name}>
+                <h4>
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noreferrer">
+                      {item.name}
+                    </a>
+                  ) : (
+                    item.name
+                  )}
+                </h4>
+                <p>{item.text}</p>
+                <span>{item.kind}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="services" id="services">
+          <h2>What you can hand over</h2>
+          <p className="services-note">
+            Not sure what you need yet? <a href="#contact">Tell me what’s slowing you down</a> and we’ll work it out together.
           </p>
-          <div className="flex justify-center space-x-6">
-            <motion.a
-              href={`mailto:${socialLinks.email}`}
-              className="bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3 rounded-lg transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Email Me
-            </motion.a>
-            <motion.a
-              href={socialLinks.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-lg transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              LinkedIn
-            </motion.a>
-          </div>
-        </div>
-      </AnimatedSection>
+          <dl>
+            {services.map((service) => (
+              <div key={service.name}>
+                <dt>{service.name}</dt>
+                <dd>{service.text}</dd>
+                <dd className="tools">{service.tools}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-800/50 backdrop-blur-sm py-8">
-        <div className="container mx-auto px-4 text-center text-gray-300">
-          <p>© {new Date().getFullYear()} Sai Varun Pendkar. All rights reserved.</p>
+        <section className="method" id="method">
+          <h2>How a project runs</h2>
+          <ol>
+            {method.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="about" id="about">
+          <img className="portrait" src={photo} width={900} height={1096} loading="lazy" alt="Sai Varun Pendkar" />
+          <div>
+            <h2>About me</h2>
+            <p className="about-lead">
+              I take a job from the first conversation to the server it runs on. You deal with one person who understands the whole
+              system, not a chain of handovers.
+            </p>
+            <h3>Education</h3>
+            <ul className="plain">
+              {education.map((item) => (
+                <li key={item.place}>
+                  {item.place === 'NMIMS' && <img className="school-logo" src={nmims} alt="" />}
+                  <span>
+                    <strong>{item.place}</strong>
+                    {item.study}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <h3>Certificates</h3>
+            <ul className="certificates">
+              {certificates.map((item) => (
+                <li key={item.name}>
+                  <BrandIcon name={item.icon} />
+                  <span>
+                    <strong>{item.name}</strong>
+                    {item.issuer}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <a className="button is-line" href={person.linkedin} target="_blank" rel="noreferrer">
+              <BrandIcon name="linkedin" />
+                LinkedIn profile
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <section className="contact" id="contact">
+        <div>
+          <h2>Tell me what you’re tired of doing</h2>
+          <a className="contact-email" href={`mailto:${person.email}`}>
+            {person.email}
+          </a>
+          <a className="contact-linkedin" href={person.linkedin} target="_blank" rel="noreferrer">
+            <BrandIcon name="linkedin" />
+                LinkedIn profile
+          </a>
         </div>
-      </footer>
-    </div>
+        <Brief />
+      </section>
+    </>
   );
 }
 
