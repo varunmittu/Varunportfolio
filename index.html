@@ -2,12 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title> VARUN </title>
+    <meta name="theme-color" content="#d3dcd7" />
+    <script>
+      // Set before first paint so the page never flashes the wrong theme.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>Sai Varun Pendkar, freelance automation and full-stack developer</title>
+    <meta
+      name="description"
+      content="I build automations end to end: AI agents, back end, front end, iOS and Android apps, servers and marketing. See Rounds, Fluno and more."
+    />
+    <link rel="canonical" href="https://varunpendkar.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://varunpendkar.vercel.app/" />
+    <meta property="og:title" content="Hand me the job nobody should do by hand" />
+    <meta property="og:description" content="Sai Varun Pendkar, freelance automation and full-stack developer." />
+    <meta property="og:image" content="https://varunpendkar.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sai Varun Pendkar",
+        "url": "https://varunpendkar.vercel.app/",
+        "jobTitle": "Freelance automation and full-stack developer",
+        "email": "mailto:pendkarsaivarun@gmail.com",
+        "sameAs": ["https://www.linkedin.com/in/sai-varun-pendkar-308186281"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      Sai Varun Pendkar, freelance automation and full-stack developer. Email pendkarsaivarun@gmail.com.
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
